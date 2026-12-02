@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Campus Dashboard</title>
+  <meta name="color-scheme" content="light dark" />
+
+  <!-- Apply saved/system theme BEFORE first paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (dark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Smart Campus home">
+        <svg class="brand-logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="currentColor" />
+          <path d="M8 16 20 9l12 7-12 7z" fill="var(--on-primary)" />
+          <path d="M13 21v6c0 2 3.2 4 7 4s7-2 7-4v-6l-7 4z" fill="var(--on-primary)" opacity=".75" />
+        </svg>
+        <span class="brand-text">
+          <strong>KL University</strong>
+          <small>Smart Campus</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#home" aria-current="page">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#clubs">Clubs</a></li>
+          <li><a href="#services">Services</a></li>
+        </ul>
+      </nav>
+
+      <button id="theme-toggle" class="btn btn-icon" type="button"
+              aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="currentColor" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="intro">
+      <h1>Good to see you on campus.</h1>
+      <p>Everything happening at KL University today: events, clubs, notices and services in one place.</p>
+    </section>
+
+    <section id="dashboard" class="dashboard" aria-label="Campus dashboard">
+
+      <!-- 1. Campus Events -->
+      <div class="card-wrap" id="events">
+        <article class="card">
+          <header class="card-head">
+            <h2>Campus Events</h2>
+            <span class="badge badge-live">2 this week</span>
+          </header>
+          <ul class="item-list">
+            <li class="item">
+              <div class="item-main">
+                <span class="item-title">Hackathon 2026</span>
+                <span class="item-meta">Fri 4 Dec · Block 7 Auditorium</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="RSVP to Hackathon 2026" />
+                <span class="toggle-face">RSVP</span>
+              </label>
+            </li>
+            <li class="item">
+              <div class="item-main">
+                <span class="item-title">Placement Prep Workshop</span>
+                <span class="item-meta">Mon 7 Dec · Seminar Hall 2</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="RSVP to Placement Prep Workshop" />
+                <span class="toggle-face">RSVP</span>
+              </label>
+            </li>
+            <li class="item">
+              <div class="item-main">
+                <span class="item-title">Annual Sports Meet</span>
+                <span class="item-meta">Sat 12 Dec · Main Ground</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="RSVP to Annual Sports Meet" />
+                <span class="toggle-face">RSVP</span>
+              </label>
+            </li>
+          </ul>
+          <footer class="card-foot"><a class="btn" href="#events">View all events</a></footer>
+        </article>
+      </div>
+
+      <!-- 2. Student Clubs -->
+      <div class="card-wrap" id="clubs">
+        <article class="card">
+          <header class="card-head">
+            <h2>Student Clubs</h2>
+            <span class="badge">12 open to join</span>
+          </header>
+          <ul class="item-list">
+            <li class="item">
+              <div class="item-main">
+                <span class="item-title">Robotics Club</span>
+                <span class="item-meta">Meets Tue &amp; Thu · 5 PM</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Join Robotics Club" />
+                <span class="toggle-face">Join</span>
+              </label>
+            </li>
+            <li class="item">
+              <div class="item-main">
+                <span class="item-title">Photography Society</span>
+                <span class="item-meta">Meets Wed · 4:30 PM</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Join Photography Society" />
+                <span class="toggle-face">Join</span>
+              </label>
+            </li>
+            <li class="item">
+              <div class="item-main">
+                <span class="item-title">Debate Circle</span>
+                <span class="item-meta">Meets Fri · 3 PM</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" aria-label="Join Debate Circle" />
+                <span class="toggle-face">Join</span>
+              </label>
+            </li>
+          </ul>
+          <footer class="card-foot"><a class="btn" href="#clubs">Browse clubs</a></footer>
+        </article>
+      </div>
+
+      <!-- 3. Announcements -->
+      <div class="card-wrap" id="announcements">
+        <article class="card">
+          <header class="card-head">
+            <h2>Announcements</h2>
+            <span class="badge badge-live" id="unread-count">3 unread</span>
+          </header>
+          <ul class="item-list">
+            <li class="item item-notice">
+              <div class="item-main">
+                <span class="item-title">End-semester exam timetable released</span>
+                <span class="item-meta">Examination Cell · Today</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" class="read-box" aria-label="Mark exam timetable notice as read" />
+                <span class="toggle-face">Mark read</span>
+              </label>
+            </li>
+            <li class="item item-notice">
+              <div class="item-main">
+                <span class="item-title">Library open till 10 PM during exams</span>
+                <span class="item-meta">Central Library · Yesterday</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" class="read-box" aria-label="Mark library notice as read" />
+                <span class="toggle-face">Mark read</span>
+              </label>
+            </li>
+            <li class="item item-notice">
+              <div class="item-main">
+                <span class="item-title">Hostel fee payment deadline: 15 Dec</span>
+                <span class="item-meta">Accounts · 29 Nov</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" class="read-box" aria-label="Mark hostel fee notice as read" />
+                <span class="toggle-face">Mark read</span>
+              </label>
+            </li>
+          </ul>
+          <footer class="card-foot"><a class="btn" href="#announcements">All announcements</a></footer>
+        </article>
+      </div>
+
+      <!-- 4. Campus Services -->
+      <div class="card-wrap" id="services">
+        <article class="card">
+          <header class="card-head">
+            <h2>Campus Services</h2>
+            <span class="badge">All running</span>
+          </header>
+          <ul class="service-grid">
+            <li><a class="service" href="#services"><span class="service-name">Library</span><span class="service-status">Open</span></a></li>
+            <li><a class="service" href="#services"><span class="service-name">Transport</span><span class="service-status">On time</span></a></li>
+            <li><a class="service" href="#services"><span class="service-name">Cafeteria</span><span class="service-status">Open</span></a></li>
+            <li><a class="service" href="#services"><span class="service-name">Health Centre</span><span class="service-status">Open</span></a></li>
+          </ul>
+          <footer class="card-foot"><a class="btn" href="#services">All services</a></footer>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 KL University · Smart Campus Dashboard</p>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
